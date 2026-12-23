@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { rmSync } from 'node:fs';
-import { journal, save } from './journal.mjs';
+import { journal } from './journal.mjs';
 import { suite, testFile } from './lab.mjs';
 import { providers, sonar } from './live.mjs';
 import { casesFor, observe, classify, compatible, editsFor, uniqueRepair, applyEdits, repairPatch } from './contract.mjs';
@@ -126,10 +126,9 @@ function output(ctx) {
     const {fixed,tests} = assembled(ctx,grid);
     diff = repairPatch(ctx.candidate,fixed,tests);
   }
-  const file = join(ctx.dir,'repair.patch');
-  if (diff) save(file,diff);
-  else rmSync(file,{force:true});
-  save(join(ctx.dir,'morning.html'),handoff(entries,grid,diff));
+  if (diff) ctx.log.save('repair.patch',diff);
+  else rmSync(join(ctx.dir,'repair.patch'),{force:true});
+  ctx.log.save('morning.html',handoff(entries,grid,diff));
 }
 
 export async function review(base,source,intent,dir,options,services={}) {

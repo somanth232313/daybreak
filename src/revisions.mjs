@@ -6,7 +6,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { temporary } from './lab.mjs';
 import { loadTarget } from './faults.mjs';
 import { review } from './review.mjs';
-import { journal, save } from './journal.mjs';
+import { childDirectory } from './paths.mjs';
+import { journal } from './journal.mjs';
 import { escape as h } from './report.mjs';
 
 function git(repo,...args) {
@@ -57,7 +58,7 @@ async function reviewTip(pair,intent,dir,options,log,sha,services) {
   await log.step(sha,'queued',()=>({note:'Candidate '+sha.slice(0,10)}));
   const spent = log.entries.reduce((sum,row)=>sum+(row.reserved ?? 0),0);
   const limit = Math.max(0,options.limit-spent);
-  const rows = await review(pair.accepted,pair.source(sha),intent,join(dir,sha),
+  const rows = await review(pair.accepted,pair.source(sha),intent,childDirectory(dir,sha),
     {...options,limit,name:options.name+'-'+sha.slice(0,8),headSha:sha,baseSha:pair.baseSha},services);
   const issues = rows.find(r=>r.event==='compare').grid.filter(r=>r.kind==='violation').length;
   log.record('reviewed',{job:sha,issues,outcome:rows.at(-1).outcome,
@@ -79,7 +80,7 @@ export async function watch(pair,intent,dir,options,services={}) {
       const sha = pair.tip();
       log.record('poll',{tip:sha,note:sha.slice(0,10)});
       await reviewTip(pair,intent,dir,options,log,sha,services);
-      save(join(dir,'morning.html'),digest(rows));
+      log.save('morning.html',digest(rows));
       if (Date.now()>=deadline) break;
       await sleep(Math.min(options.interval,deadline-Date.now()));
     }
@@ -90,6 +91,6 @@ export async function watch(pair,intent,dir,options,services={}) {
     log.record('interrupted');
     throw error;
   } finally {
-    try { save(join(dir,'morning.html'),digest(rows)); } finally { log.close(); }
+    try { log.save('morning.html',digest(rows)); } finally { log.close(); }
   }
 }

@@ -1,17 +1,38 @@
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { lstatSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-export function save(path, data) {
-  writeFileSync(path + '.tmp', data);
-  renameSync(path + '.tmp', path);
+const outputs = new Set(['run.jsonl', 'morning.html', 'tests.patch', 'repair.patch']);
+
+function openDatabase(dir) {
+  const file = join(dir, 'progress.sqlite');
+  for (const suffix of ['', '-journal', '-wal', '-shm']) {
+    const info = lstatSync(file + suffix, {throwIfNoEntry: false});
+    if (info && (!info.isFile() || info.nlink !== 1)) {
+      throw new Error('SQLite files must be regular files without links');
+    }
+  }
+  return new DatabaseSync(pathToFileURL(file));
+}
+
+function writer(dir) {
+  return (name, data) => {
+    if (!outputs.has(name)) throw new Error('Unknown run output');
+    const temp = join(dir, randomUUID() + '.tmp');
+    writeFileSync(temp, data, {flag: 'wx', mode: 0o600});
+    renameSync(temp, join(dir, name));
+  };
 }
 
 // A single writer holds the OS lock until close, even between commits.
 // SQLite rolls back a partial transaction after SIGKILL.
 export function journal(dir, identity) {
-  mkdirSync(dir, { recursive: true });
-  const db = new DatabaseSync(join(dir, 'progress.sqlite'));
+  if (!lstatSync(dir).isDirectory()) throw new Error('Expected a run directory without links');
+  const root = realpathSync(dir);
+  const save = writer(root);
+  const db = openDatabase(root);
   try {
     db.exec(`PRAGMA locking_mode=EXCLUSIVE;
       PRAGMA synchronous=FULL;
@@ -24,7 +45,7 @@ export function journal(dir, identity) {
     }
     const insert = db.prepare('INSERT INTO events(data) VALUES (?)');
     function writeLog() {
-      save(join(dir, 'run.jsonl'), entries.map(row => JSON.stringify(row)).join('\n') + '\n');
+      save('run.jsonl', entries.map(row => JSON.stringify(row)).join('\n') + '\n');
     }
     function record(event, detail = {}) {
       const row = { seq: entries.length + 1, at: new Date().toISOString(), event, ...detail };
@@ -40,7 +61,7 @@ export function journal(dir, identity) {
       if (prior) return prior;
       return Promise.resolve(action()).then(detail => record(event, {job, ...detail}));
     }
-    return { entries, record, step, close: () => db.close() };
+    return { entries, record, step, save, close: () => db.close() };
   } catch (error) {
     db.close();
     throw error;

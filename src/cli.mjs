@@ -1,7 +1,7 @@
 import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { loadTarget } from './faults.mjs';
-import { readFileSync } from 'node:fs';
+import { localTarget, readInput, runDirectory } from './paths.mjs';
 import { review } from './review.mjs';
 import { readPair, watch } from './revisions.mjs';
 import { run } from './engine.mjs';
@@ -24,7 +24,6 @@ async function main() {
     console.log('Review [--enforce] --intent FILE (--candidate MODULE | --base REF --head REF [--repo DIR] [--hours N --interval SECONDS])');
     return;
   }
-  if (!/^[\w-]{1,60}$/.test(values.run)) throw new Error('Use letters, digits, dash or underscore for --run');
   const duration = Math.ceil(Number(values.hours) * 3600000);
   const limit = Number(values.limit);
   if (!Number.isSafeInteger(duration) || duration < 0 || duration > 86400000 ||
@@ -38,7 +37,7 @@ async function main() {
     Object.assign(options, { model, project, region });
   }
   if (values.enforce && !values.intent) throw new Error('--enforce requires a release intent file');
-  const dir = resolve('runs', values.run);
+  const dir = runDirectory(values.run);
   const rows = await launch(dir,options);
   console.log('Morning report', resolve(dir, 'morning.html'));
   const last = rows.at(-1);
@@ -51,12 +50,12 @@ async function main() {
 
 async function launch(dir,options) {
   const {candidate,target,base,head,intent} = values;
-  if (!candidate && !base && !head && !intent) return run(loadTarget(target),dir,options);
+  if (!candidate && !base && !head && !intent) return run(loadTarget(localTarget(target)),dir,options);
   if (!intent || (candidate && (base || head || options.duration)) || (!candidate && !(base && head))) {
     throw new Error('Provide --intent and either a single --candidate file or both --base and --head refs.');
   }
-  const rules = JSON.parse(readFileSync(intent,'utf8'));
-  if (candidate) return review(loadTarget(target),readFileSync(candidate,'utf8'),rules,dir,options);
+  const rules = JSON.parse(readInput(intent, '.json'));
+  if (candidate) return review(loadTarget(localTarget(target)),readInput(candidate, '.mjs'),rules,dir,options);
   const pair = readPair(values);
   const interval = Number(values.interval)*1000;
   if (!Number.isSafeInteger(interval) || interval<1000) throw new Error('Minimum polling interval is one second.');

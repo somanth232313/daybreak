@@ -35,6 +35,8 @@ This is a reproducible sample, with no claim of a production incident or money s
 
 Use trusted, self-contained .mjs files with pure, synchronous named function declarations. The accepted folder contains a module, one flat node:test file with strict assertions, and a [daybreak.json](policy/daybreak.json) naming both. For each function supply a written rule and one array of safe integers per positional argument. Outputs must be Boolean or safe integers. Use at most eight arguments, 4,096 combinations per function and 8,192 review inputs across the module.
 
+Keep local inputs under the project root. Use relative paths with forward slashes for the local target directory, candidate (`.mjs`) and intent (`.json`). Daybreak rejects parent traversal and symbolic links in these paths. Audit logs must be `.jsonl` files under `runs/`. A Git review can still use a separate trusted checkout via `--repo`.
+
 Write a separate, trusted intent file. Each entry in `checks` gives a function name, argument list, expected result and reason. Put functions whose existing behavior must remain stable in `preserve`. Explicit checks override preservation, including checks of inputs outside the original grid. Unclassified differences block export.
 
 ```sh
@@ -46,7 +48,7 @@ A real Git review reads the module and original tests from the base commit and j
 
 ```sh
 npm start -- --repo /path/to/repo --target policy --base main --head feature \
-  --intent /path/to/approved-intent.json --run pr42 --enforce
+  --intent approved-intent.json --run pr42 --enforce
 ```
 
 The target is repository-relative. Both refs must be available locally. Run the rest of your project's CI as usual. This tool covers a single module and its declared input space.
@@ -85,7 +87,7 @@ Only use trusted code you have permission to share. Live providers see relevant 
 2. After `npm ci`, install the optional runtime with `npm install --no-save @future-agi/omega-core`. Repeat after a clean install. Set `OMEGA_MODEL` and the provider credential described in the [Omega guide](https://github.com/future-agi/omega).
 3. Set `SONAR_PROJECT_KEY`, plus `SONAR_TOKEN` if required. The reader defaults to EU. Set `SONAR_REGION=us` for the US instance. Keep credentials outside source control.
 4. Run `npm run review -- --live --run pilot --limit 2` on the sample. Verify the log and provider activity before starting a scheduled run.
-5. For a review of a trusted local branch, add `--live` to the Git command. The shortcut `npm run live -- --intent /path/to/approved-intent.json` watches HEAD against main in the current repo for six hours. The default limit of 16 reserves distinct function cases across the watch. It does not cap tokens, retries or provider bills.
+5. For a review of a trusted local branch, add `--live` to the Git command. The shortcut `npm run live -- --intent approved-intent.json` watches HEAD against main in the current repo for six hours. The default limit of 16 reserves distinct function cases across the watch. It does not cap tokens, retries or provider bills.
 
 ### Who does what
 

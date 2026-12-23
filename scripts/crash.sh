@@ -8,7 +8,7 @@ review=(node src/cli.mjs --intent examples/rollout/intent.json --candidate examp
 "${review[@]}" &
 child=$!
 while kill -0 "$child" 2>/dev/null; do
-  if test -f "$dir/run.jsonl" && grep -q '"event":"trial","job":"mayRetry"' "$dir/run.jsonl"; then
+  if [[ -f "$dir/run.jsonl" ]] && grep -q '"event":"trial","job":"mayRetry"' "$dir/run.jsonl"; then
     kill -KILL "$child"
     break
   fi
@@ -16,13 +16,13 @@ while kill -0 "$child" 2>/dev/null; do
 done
 status=0
 wait "$child" || status=$?
-test "$status" -eq 137 || { echo 'Process finished before interruption' >&2; exit 1; }
+[[ "$status" -eq 137 ]] || { echo 'Process finished before interruption' >&2; exit 1; }
 echo "Restarting $run"
 "${review[@]}"
 node --input-type=module - "$dir/run.jsonl" <<'JS'
-import { readFileSync } from 'node:fs';
+import { readLog } from './src/paths.mjs';
 import assert from 'node:assert/strict';
-const rows = readFileSync(process.argv[2], 'utf8').trim().split('\n').map(line => JSON.parse(line));
+const rows = readLog(process.argv[2]).trim().split('\n').map(line => JSON.parse(line));
 const resume = rows.find(r => r.event === 'resume');
 assert.ok(resume.done >= 2 && resume.done < rows[0].total);
 for (const key of ['trial', 'result']) {

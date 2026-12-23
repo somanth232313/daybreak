@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readInput } from './paths.mjs';
 import { parse } from 'acorn';
 
 const flips = new Map([['<', '<='], ['<=', '<'], ['>', '>='], ['>=', '>'],
   ['===', '!=='], ['!==', '==='], ['&&', '||'], ['||', '&&']]);
 
-export function loadTarget(dir, read = name => readFileSync(join(dir, name), 'utf8')) {
+export function loadTarget(dir, read = name => readInput(name, name === 'daybreak.json' ? '.json' : '.mjs', dir)) {
   const config = JSON.parse(read('daybreak.json'));
   const names = [config.module, config.tests];
   if (names.some(n => typeof n !== 'string' || !/^[a-zA-Z0-9_][\w.-]*\.mjs$/.test(n)) ||

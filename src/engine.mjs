@@ -1,10 +1,9 @@
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { due, finished, withinBudget } from '../policy/shift.mjs';
 import { plan, mutate } from './faults.mjs';
 import { suite, witnesses, prove, testFile } from './lab.mjs';
-import { journal, save } from './journal.mjs';
+import { journal } from './journal.mjs';
 import { propose, providers, sonar } from './live.mjs';
 import { report } from './report.mjs';
 
@@ -71,14 +70,14 @@ async function work(ctx, faults, start) {
 }
 
 function exportRun(ctx) {
-  const { log, dir, options, target } = ctx;
+  const { log, options, target } = ctx;
   const rows = log.entries;
   const completed = rows.at(-1).event === 'complete';
   const available = completed && (!options.live || rows.at(-1).gate === 'OK');
   const file = testFile(target, examples(rows));
   const diff = file && available ? patch(file) : '';
-  if (diff) save(join(dir, 'tests.patch'), diff);
-  save(join(dir, 'morning.html'), report(rows, target, diff));
+  if (diff) log.save('tests.patch', diff);
+  log.save('morning.html', report(rows, target, diff));
 }
 
 async function verify(ctx) {
@@ -97,7 +96,7 @@ export async function run(target, dir, options, services = {}) {
   const faults = plan(target, options.duration > 0);
   const identity = createHash('sha256').update(JSON.stringify([target, options, faults])).digest('hex');
   const log = journal(dir, identity);
-  const ctx = { target, dir, options, log, gate: services.gate ?? sonar };
+  const ctx = { target, options, log, gate: services.gate ?? sonar };
   try {
     const rows = log.entries;
     if (rows.at(-1)?.event === 'complete') return rows;

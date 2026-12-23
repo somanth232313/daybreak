@@ -93,7 +93,8 @@ export function uniqueRepair(target, edits, cases) {
 }
 
 export function applyEdits(source, edits) {
-  return [...edits].sort((a,b) => b.start-a.start).reduce(mutate,source);
+  return [...edits].sort((a,b) => b.start-a.start)
+    .reduce((current, edit) => mutate(current, edit), source);
 }
 
 // Generate normal context hunks using Git. Applying the patch is always a human choice.
