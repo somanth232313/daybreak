@@ -1,0 +1,42 @@
+name: Verify Daybreak
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run coverage
+      - run: npm run crash
+      - run: npm run proof
+      - name: Check SonarQube Cloud configuration
+        if: vars.SONAR_PROJECT_KEY == ''
+        run: echo "::warning::SonarQube Cloud scan has not been configured."
+      - name: SonarQube Cloud quality gate
+        if: vars.SONAR_PROJECT_KEY != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+            -Dsonar.sources=src,policy,scripts
+            -Dsonar.tests=test,policy
+            -Dsonar.test.inclusions=**/*.test.mjs
+            -Dsonar.exclusions=**/*.test.mjs
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.qualitygate.wait=true

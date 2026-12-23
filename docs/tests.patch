@@ -1,0 +1,24 @@
+diff --git a/daybreak.test.mjs b/daybreak.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/daybreak.test.mjs
+@@ -0,0 +1,19 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import * as subject from './shift.mjs';
++
++test('due(20, 20) returns true', () => {
++  assert.equal(subject.due(20, 20), true);
++});
++
++test('withinBudget(4, 4) returns false', () => {
++  assert.equal(subject.withinBudget(4, 4), false);
++});
++
++test('mayRetry(600) returns false', () => {
++  assert.equal(subject.mayRetry(600), false);
++});
++
++test('finished(400, 400, 0) returns true', () => {
++  assert.equal(subject.finished(400, 400, 0), true);
++});

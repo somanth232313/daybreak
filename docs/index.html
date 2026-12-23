@@ -1,0 +1,350 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>Daybreak · Release review · pull-1798034110-16</title>
+  <style>:root{--ink:#152e36;--paper:#faf7ef;--line:#d8d8c9;--muted:#52676c;--teal:#08746b;--rust:#b63d19}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1140px,91%);margin:auto}
+header,nav,.brand,.button,summary,.witness{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:2px solid var(--ink);padding:21px 0}
+.brand{gap:10px;font:bold 29px/1 Georgia,serif;letter-spacing:-1.3px}
+.logo{width:35px;height:21px;background:linear-gradient(#fa632d 62%,transparent 62% 71%,#fa632d 71% 86%,transparent 86%);border-radius:22px 22px 0 0;border-bottom:3px solid}
+.mono,.kicker,dt,dd,.scores span,time,code,pre{font-family:ui-monospace,'Liberation Mono',monospace}
+.mono,.kicker,.scores span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.25px}
+button,.button{font:600 14px system-ui;color:inherit;cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;padding:10px 16px}
+button:hover,summary:hover{color:var(--rust)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:3%;padding-top:34px}
+.hero>div{padding-bottom:32px}
+.hero svg{display:block;width:100%}
+.kicker{color:var(--rust)}
+h1,h3{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(40px,5.2vw,69px);letter-spacing:-.046em;line-height:1.06;margin:14px 0}
+p{margin:0;overflow-wrap:anywhere}
+.hero p{max-width:510px;color:var(--muted);font-size:17px}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink);padding:20px 0}
+.scores>div{padding:0 10%;display:grid;gap:5px;border-left:1px solid var(--line);align-items:center}
+.scores>div:first-child{padding-left:0;border:none}
+.scores strong{font-size:36px;line-height:1.2;letter-spacing:-1px;font-weight:600;font-variant-numeric:tabular-nums}
+.scores>div:nth-child(2) strong{color:var(--teal)}
+small,.muted,.scores span,dt,footer,time{color:var(--muted)}
+small{font-size:13px;letter-spacing:0;font-weight:500}
+.track{display:flex;gap:2px;height:12px}
+.track i{flex:1;background:#e5e2d6;border-radius:1px}
+.track i.filled{background:var(--teal)}
+.scores>div:first-child .filled{background:var(--ink)}
+.columns{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(275px,1fr);gap:5%;margin:36px 0;align-items:start}
+aside{padding:24px;border:1px solid var(--line);border-radius:12px;background:#f1eee2;min-width:0}
+aside p,.muted{font-size:14px}
+h3{font-size:28px;margin:0 0 9px;letter-spacing:-.7px;line-height:1.1}
+.button{background:var(--ink);color:white;text-decoration:none;justify-content:space-between;margin:18px 0 12px}
+.button span{font-size:19px}
+.button:hover{background:var(--teal)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:12px;margin:20px 0 0;border-top:1px solid var(--line);padding-top:20px}
+dd{margin:0;overflow-wrap:anywhere;text-align:right;font-weight:bold}
+nav{gap:27px;border-bottom:1px solid var(--line)}
+nav button{padding:7px 0 15px;border:none;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-size:16px}
+nav button[aria-pressed=true]{border-color:#fa632d;color:var(--ink)}
+nav small{font-size:12px;background:#ebe8dd;padding:2px 6px;border-radius:8px;margin-left:4px}
+summary{cursor:pointer;list-style:none;gap:12px;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:20px monospace}
+details[open]>summary:after{content:'−'}
+.finding{border-bottom:1px solid var(--line)}
+.finding summary{padding:18px 0}
+.finding strong{overflow-wrap:anywhere}
+.finding .mono{color:var(--muted)}
+.badge{margin-left:auto;padding:4px 9px;font-size:12px;background:#e3eee4;color:#185e4d;font-weight:600;border-radius:5px;white-space:nowrap}
+.open .badge{color:var(--rust);background:#fae5d6}
+.caught .badge{background:#e9e7df;color:var(--muted)}
+main:not(.all) .caught,.all #empty{display:none}
+section{margin:0 0 20px 41px}
+pre{font-size:14px;background:var(--ink);color:white;padding:15px 18px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+del,ins{text-decoration:none}
+del{color:#ffbaa2}
+ins{color:#a7efc4}
+.witness{flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:10px}
+.witness code{margin-right:auto;font-weight:bold}
+.witness span:last-child b{color:var(--rust)}
+.preview summary{justify-content:space-between;font-size:14px}
+.preview pre{font-size:12px;padding:10px}
+ol{padding:0;font-size:14px}
+li{list-style:none;display:grid;grid-template-columns:76px 72px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:16px 0 36px;font-size:12px}
+@media(max-width:890px){
+  .scores{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .scores>div:nth-child(3){padding-left:0;border:none}
+  .columns{grid-template-columns:1fr;gap:24px}
+  .hero{grid-template-columns:1fr .8fr}
+}
+@media(max-width:670px){
+  header .mono,.finding summary small{display:none}
+  .hero{display:block;padding-top:24px}
+  .hero>div{padding-bottom:12px}
+  .hero svg{width:85%;margin:auto}
+  .scores span,.kicker{font-size:10px;letter-spacing:.6px}
+  .scores strong{font-size:28px}
+  .scores>div{padding-right:2%}
+  .columns{margin-top:20px}
+  section{margin-left:0}
+  summary,nav{gap:8px}
+  nav{justify-content:space-between}
+  nav button{font-size:14px}
+  .badge{font-size:11px;padding:4px}
+  .finding summary{font-size:14px}
+  li{grid-template-columns:70px 50px 1fr;font-size:12px}
+}
+@media print{
+  body{print-color-adjust:exact}
+  main{width:100%}
+  header button,.button,.preview{display:none}
+  aside,.finding{break-inside:avoid}
+}
+
+.scores>div:nth-child(2) strong{color:var(--ink)}
+.scores>div:nth-child(4) strong{color:var(--teal)}
+.heading{font:normal 26px/1.22 Georgia,serif;letter-spacing:-.7px;margin:22px 0 14px}
+.matrix{overflow:auto}
+.matrix:not(.expanded) tr.stable{display:none}
+table{border-collapse:collapse;width:100%;text-align:center;font-size:14px}
+th,td{padding:12px 4px;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:600;font-size:13px}
+th:first-child{text-align:left}
+th small{display:block;font-size:12px;font-weight:400}
+td span{display:inline-block;min-width:66px;border-radius:4px;padding:4px;font:600 14px monospace}
+.ok{color:#145a51;background:#e2eee4}
+.bad,.violation .badge,.unknown .badge{color:#953014;background:#f9e0cf}
+.unknown td span{color:var(--ink);background:#eee9db}
+.toggle{color:var(--teal);margin:14px 0;padding:6px 10px}
+article{border-top:1px solid var(--line);padding:16px 0}
+article div{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+article code{font-weight:600}
+article pre{margin-bottom:0}
+.recovery{margin:14px 0;color:var(--teal)}
+#patch pre{font-size:13px}
+aside .muted{margin-top:12px}
+@media(max-width:670px){
+  td span{min-width:44px;font-size:12px}
+  td,th{font-size:12px;padding:9px 2px}
+  th small{font-size:10px}
+  thead th{font-size:11px}
+  tbody th{max-width:116px;overflow-wrap:anywhere}
+}
+@media print{
+  .toggle,nav{display:none}
+  article{break-inside:avoid}
+}
+</style></head>
+  <body><main><header><div class="brand"><span class="logo"></span>Daybreak</div>
+    <div class="mono">Release review &nbsp; / &nbsp; 2026-12-23</div>
+    <button onclick="window.print()">Print / PDF</button></header>
+  <div class="hero"><div><div class="kicker">Local mode · No AI &nbsp; / &nbsp; shift.mjs</div>
+    <h1>2 regressions found.</h1><p>All 3 original tests passed on the proposal. Daybreak compared 34 inputs and found 1 requested change and 0 unclassified differences.</p></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 206" aria-hidden="true">
+  <defs>
+    <clipPath id="disc"><circle cx="250" cy="102" r="79"/></clipPath>
+    <pattern id="water" width="120" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 2h41m6 0h20m20 0h33M14 7h75m6 0h9" stroke="#f9e8c9" stroke-width="1.6"/>
+    </pattern>
+    <path id="pine" d="M0 0l-5 17 3-2-6 14 4-1-7 16 9-3v9h4v-9l9 3-7-16 4 1-6-14 3 2z"/>
+  </defs>
+  <g clip-path="url(#disc)" fill="#fa632d">
+    <path d="M160 0h180v78H160zM160 80h180v10H160zM160 93h180v9H160zM160 106h180v8H160zM160 119h180v6H160zM160 131h180v5H160z"/>
+  </g>
+  <path fill="#e9b47a" d="M0 146L91 98l54 23 36-15 62 30 78-47 33 11 59-23 37 26v99H0z"/>
+  <path fill="#638883" d="M0 124l66-33 20 8 22-6 101 47 44 4 60-21 30-10 41 6 66-43v130H0z"/>
+  <path fill="#204c51" d="M0 108l72 12 30 16 87 14h90l77-18 36-19 58-9v102H0z"/>
+  <g fill="#ff9756"><path id="lake" d="M75 153h340l-84 15 63 9-174 29H90l104-25-130-15 81-6z"/>
+  </g><use href="#lake" fill="url(#water)" style="fill:url(#water)"/>
+  <g fill="#152e36">
+    <path d="M0 126l33 3 51 24 31 16 52 13 45 24H0zM450 123l-30 15-32 26-72 18-52 24h186z"/>
+    <use href="#pine" transform="translate(6 48) scale(2.3)"/><use href="#pine" transform="translate(36 72) scale(1.8)"/>
+    <use href="#pine" transform="translate(58 110)"/><use href="#pine" transform="translate(79 98) scale(1.5)"/>
+    <use href="#pine" transform="translate(104 139) scale(.8)"/><use href="#pine" transform="translate(121 147) scale(.65)"/>
+    <use href="#pine" transform="translate(359 154) scale(.55)"/><use href="#pine" transform="translate(380 136) scale(.8)"/>
+    <use href="#pine" transform="translate(398 112)"/><use href="#pine" transform="translate(418 81) scale(1.55)"/>
+    <use href="#pine" transform="translate(446 34) scale(2.4)"/>
+  </g>
+  <path fill="none" stroke="#152e36" stroke-linecap="round" stroke-width="2.4" d="M89 54q7-2 13 4 4-8 12-9m5-15q9-1 15 7 6-10 14-11m-9 36q6-2 10 3 2-6 9-7"/>
+</svg>
+</div>
+  <div class="scores"><div><span>Existing tests</span><strong>3 / 3</strong><small>tests passing</small></div><div><span>With new tests</span><strong>4 / 6</strong><small>tests passing</small></div>
+    <div><span>Full rollback</span><strong>5 / 6</strong><small>tests passing</small></div><div><span>With repair</span><strong>6 / 6</strong><small>tests passing</small></div></div>
+  <div class="columns"><div class="explore"><nav aria-label="Evidence views">
+    <button data-view="evidence" aria-pressed="true">Evidence</button>
+    <button data-view="patch" aria-pressed="false">Patch</button>
+    <button data-view="log" aria-pressed="false">Run log</button></nav>
+    <div id="evidence"><p class="heading">Retry request timeouts without exceeding the call budget</p>
+    <div class="matrix"><table>
+    <thead><tr><th>Input</th><th>Base</th><th>Proposed</th><th>Repaired</th></tr></thead>
+    <tbody><tr class="violation"><th scope="row"><code>withinBudget(4, 4)</code>
+      <small>Regression · written check</small></th>
+      <td><span class="ok">false</span></td><td><span class="bad">true</span></td><td><span class="ok">false</span></td></tr><tr class="violation"><th scope="row"><code>mayRetry(600)</code>
+      <small>Regression · written check</small></th>
+      <td><span class="ok">false</span></td><td><span class="bad">true</span></td><td><span class="ok">false</span></td></tr><tr class="intended"><th scope="row"><code>mayRetry(408)</code>
+      <small>Requested · written check</small></th>
+      <td><span class="bad">false</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>due(19, 20)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>due(20, 20)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>due(21, 20)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>withinBudget(2, 4)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>withinBudget(3, 4)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>withinBudget(5, 4)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(400)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(428)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(429)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(499)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(500)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(501)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(599)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>mayRetry(601)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(0)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">1000</span></td><td><span class="ok">1000</span></td><td><span class="ok">1000</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(1)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">2000</span></td><td><span class="ok">2000</span></td><td><span class="ok">2000</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(2)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">4000</span></td><td><span class="ok">4000</span></td><td><span class="ok">4000</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(3)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">8000</span></td><td><span class="ok">8000</span></td><td><span class="ok">8000</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(4)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">16000</span></td><td><span class="ok">16000</span></td><td><span class="ok">16000</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(5)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">32000</span></td><td><span class="ok">32000</span></td><td><span class="ok">32000</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(6)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">60000</span></td><td><span class="ok">60000</span></td><td><span class="ok">60000</span></td></tr><tr class="stable"><th scope="row"><code>delayFor(7)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">60000</span></td><td><span class="ok">60000</span></td><td><span class="ok">60000</span></td></tr><tr class="stable"><th scope="row"><code>score(0, 0)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">0</span></td><td><span class="ok">0</span></td><td><span class="ok">0</span></td></tr><tr class="stable"><th scope="row"><code>score(0, 1)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">0</span></td><td><span class="ok">0</span></td><td><span class="ok">0</span></td></tr><tr class="stable"><th scope="row"><code>score(0, 2)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">0</span></td><td><span class="ok">0</span></td><td><span class="ok">0</span></td></tr><tr class="stable"><th scope="row"><code>finished(399, 400, 0)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>finished(399, 400, 1)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>finished(400, 400, 0)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>finished(400, 400, 1)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr><tr class="stable"><th scope="row"><code>finished(401, 400, 0)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">true</span></td><td><span class="ok">true</span></td><td><span class="ok">true</span></td></tr><tr class="stable"><th scope="row"><code>finished(401, 400, 1)</code>
+      <small>Unchanged · preserve base</small></th>
+      <td><span class="ok">false</span></td><td><span class="ok">false</span></td><td><span class="ok">false</span></td></tr></tbody>
+  </table></div>
+    <button class="toggle" aria-expanded="false">Show all 34 inputs</button>
+    <article class="violation"><div><code>withinBudget(4, 4)</code>
+    <span class="badge">Regression</span></div><p>Four calls have used the entire four-call budget. A fifth would exceed it.</p><pre><del>− used &lt;= limit</del>
+<ins>+ used &lt; limit</ins></pre>
+    </article><article class="violation"><div><code>mayRetry(600)</code>
+    <span class="badge">Regression</span></div><p>Only HTTP 408, 429 and 500 through 599 should be retried. Code 600 is outside that range.</p><pre><del>− status &lt;= 600</del>
+<ins>+ status &lt; 600</ins></pre>
+    </article><article class="intended"><div><code>mayRetry(408)</code>
+    <span class="badge">Requested</span></div><p>The new release should retry HTTP 408 request timeouts.</p><pre><del>− status &lt;= 600</del>
+<ins>+ status &lt; 600</ins></pre>
+    </article></div>
+    <div id="patch" hidden><pre>diff --git a/shift.mjs b/shift.mjs
+index 82c3096..468a479 100644
+--- a/shift.mjs
++++ b/shift.mjs
+@@ -4,11 +4,11 @@ export function due(now, scheduled) {
+ }
+ 
+ export function withinBudget(used, limit) {
+-  return used &lt;= limit;
++  return used &lt; limit;
+ }
+ 
+ export function mayRetry(status) {
+-  return status === 408 || status === 429 || (status &gt;= 500 &amp;&amp; status &lt;= 600);
++  return status === 408 || status === 429 || (status &gt;= 500 &amp;&amp; status &lt; 600);
+ }
+ 
+ export function delayFor(attempt) {
+diff --git a/daybreak.test.mjs b/daybreak.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/daybreak.test.mjs
+@@ -0,0 +1,15 @@
++import { test } from &#39;node:test&#39;;
++import assert from &#39;node:assert/strict&#39;;
++import * as subject from &#39;./shift.mjs&#39;;
++
++test(&#39;withinBudget(4, 4) returns false&#39;, () =&gt; {
++  assert.equal(subject.withinBudget(4, 4), false);
++});
++
++test(&#39;mayRetry(600) returns false&#39;, () =&gt; {
++  assert.equal(subject.mayRetry(600), false);
++});
++
++test(&#39;mayRetry(408) returns true&#39;, () =&gt; {
++  assert.equal(subject.mayRetry(408), true);
++});
+</pre></div>
+    <ol id="log" hidden><li><time>13:55:10</time><code>—</code>
+    <div><b>start</b> </div></li><li><time>13:55:10</time><code>base</code>
+    <div><b>baseline</b> pass</div></li><li><time>13:55:10</time><code>candidate</code>
+    <div><b>baseline</b> pass</div></li><li><time>13:55:10</time><code>inputs</code>
+    <div><b>compare</b> 34 inputs checked</div></li><li><time>13:55:10</time><code>due</code>
+    <div><b>trial</b> 0 differences</div></li><li><time>13:55:10</time><code>due</code>
+    <div><b>result</b> stable</div></li><li><time>13:55:10</time><code>withinBudget</code>
+    <div><b>trial</b> 1 differences</div></li><li><time>13:55:10</time><code>withinBudget</code>
+    <div><b>search</b> </div></li><li><time>13:55:10</time><code>withinBudget</code>
+    <div><b>replay</b> verified</div></li><li><time>13:55:10</time><code>withinBudget</code>
+    <div><b>result</b> repaired</div></li><li><time>13:55:10</time><code>mayRetry</code>
+    <div><b>trial</b> 2 differences</div></li><li><time>13:55:10</time><code>—</code>
+    <div><b>resume</b> 2 functions already reviewed</div></li><li><time>13:55:11</time><code>mayRetry</code>
+    <div><b>search</b> </div></li><li><time>13:55:11</time><code>mayRetry</code>
+    <div><b>replay</b> verified</div></li><li><time>13:55:11</time><code>mayRetry</code>
+    <div><b>result</b> repaired</div></li><li><time>13:55:11</time><code>delayFor</code>
+    <div><b>trial</b> 0 differences</div></li><li><time>13:55:11</time><code>delayFor</code>
+    <div><b>result</b> stable</div></li><li><time>13:55:11</time><code>score</code>
+    <div><b>trial</b> 0 differences</div></li><li><time>13:55:11</time><code>score</code>
+    <div><b>result</b> stable</div></li><li><time>13:55:11</time><code>finished</code>
+    <div><b>trial</b> 0 differences</div></li><li><time>13:55:11</time><code>finished</code>
+    <div><b>result</b> stable</div></li><li><time>13:55:11</time><code>all</code>
+    <div><b>combined</b> Combined suite and repeat input check passed.</div></li><li><time>13:55:11</time><code>—</code>
+    <div><b>complete</b> review</div></li></ol></div>
+    <aside><h3>Review the repair</h3>
+    <p>Includes the source edits and regression tests. Run CI on the patch before merging.</p>
+    <a class="button" download="repair.patch" href="data:text/plain;charset=utf-8,diff%20--git%20a%2Fshift.mjs%20b%2Fshift.mjs%0Aindex%2082c3096..468a479%20100644%0A---%20a%2Fshift.mjs%0A%2B%2B%2B%20b%2Fshift.mjs%0A%40%40%20-4%2C11%20%2B4%2C11%20%40%40%20export%20function%20due(now%2C%20scheduled)%20%7B%0A%20%7D%0A%20%0A%20export%20function%20withinBudget(used%2C%20limit)%20%7B%0A-%20%20return%20used%20%3C%3D%20limit%3B%0A%2B%20%20return%20used%20%3C%20limit%3B%0A%20%7D%0A%20%0A%20export%20function%20mayRetry(status)%20%7B%0A-%20%20return%20status%20%3D%3D%3D%20408%20%7C%7C%20status%20%3D%3D%3D%20429%20%7C%7C%20(status%20%3E%3D%20500%20%26%26%20status%20%3C%3D%20600)%3B%0A%2B%20%20return%20status%20%3D%3D%3D%20408%20%7C%7C%20status%20%3D%3D%3D%20429%20%7C%7C%20(status%20%3E%3D%20500%20%26%26%20status%20%3C%20600)%3B%0A%20%7D%0A%20%0A%20export%20function%20delayFor(attempt)%20%7B%0Adiff%20--git%20a%2Fdaybreak.test.mjs%20b%2Fdaybreak.test.mjs%0Anew%20file%20mode%20100644%0A---%20%2Fdev%2Fnull%0A%2B%2B%2B%20b%2Fdaybreak.test.mjs%0A%40%40%20-0%2C0%20%2B1%2C15%20%40%40%0A%2Bimport%20%7B%20test%20%7D%20from%20'node%3Atest'%3B%0A%2Bimport%20assert%20from%20'node%3Aassert%2Fstrict'%3B%0A%2Bimport%20*%20as%20subject%20from%20'.%2Fshift.mjs'%3B%0A%2B%0A%2Btest('withinBudget(4%2C%204)%20returns%20false'%2C%20()%20%3D%3E%20%7B%0A%2B%20%20assert.equal(subject.withinBudget(4%2C%204)%2C%20false)%3B%0A%2B%7D)%3B%0A%2B%0A%2Btest('mayRetry(600)%20returns%20false'%2C%20()%20%3D%3E%20%7B%0A%2B%20%20assert.equal(subject.mayRetry(600)%2C%20false)%3B%0A%2B%7D)%3B%0A%2B%0A%2Btest('mayRetry(408)%20returns%20true'%2C%20()%20%3D%3E%20%7B%0A%2B%20%20assert.equal(subject.mayRetry(408)%2C%20true)%3B%0A%2B%7D)%3B%0A">Download patch <span>↓</span></a>
+    <dl><dt>Run</dt><dd>pull-1798034110-16</dd><dt>Source</dt><dd>File comparison</dd>
+    <dt>Gate · main</dt><dd>Not checked</dd>
+    <dt>Restarts</dt><dd>1</dd>
+    <dt>Start · UTC</dt><dd>13:55:10</dd><dt>End · UTC</dt><dd>13:55:11</dd></dl>
+    <p class="recovery">Recovered with 2 functions already reviewed.</p>
+    <p class="muted">Combined suite and repeat input check passed.</p></aside></div>
+  <footer>Daybreak &nbsp; / &nbsp; Results cover the declared inputs. Candidate files remain untouched. Times are UTC.</footer></main>
+  <script>
+  const views = document.querySelectorAll('[data-view]');
+  for (const button of views) button.addEventListener('click',()=>{
+    for (const tab of views) {
+      tab.setAttribute('aria-pressed', String(tab===button));
+      document.getElementById(tab.dataset.view).hidden = tab!==button;
+    }
+  });
+  const toggle = document.querySelector('.toggle');
+  if (!document.querySelector('.stable')) toggle.hidden = true;
+  if (!document.querySelector('tbody tr:not(.stable)')) {
+    document.querySelector('.matrix').classList.add('expanded');
+    toggle.hidden = true;
+  }
+  toggle.addEventListener('click',()=>{
+    const open = document.querySelector('.matrix').classList.toggle('expanded');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent = open ? 'Only show differences' : 'Show all 34 inputs';
+  });
+  </script></body></html>

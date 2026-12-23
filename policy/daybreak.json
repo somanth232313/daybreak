@@ -1,0 +1,30 @@
+{
+  "module": "shift.mjs",
+  "tests": "shift.test.mjs",
+  "contracts": {
+    "due": {
+      "rule": "A job is due at or after the scheduled time, including the exact millisecond.",
+      "inputs": [[19, 20, 21], [20]]
+    },
+    "withinBudget": {
+      "rule": "Allow a paid call only while the number used is strictly below the limit.",
+      "inputs": [[2, 3, 4, 5], [4]]
+    },
+    "mayRetry": {
+      "rule": "Retry HTTP 429 or a code from 500 through 599 inclusive. All other integer codes are permanent failures.",
+      "inputs": [[400, 428, 429, 499, 500, 501, 599, 600, 601]]
+    },
+    "delayFor": {
+      "rule": "Double a one-second delay on each attempt starting at zero. Cap it at sixty seconds.",
+      "inputs": [[0, 1, 2, 3, 4, 5, 6, 7]]
+    },
+    "score": {
+      "rule": "Return the rounded percentage of detected faults. No trials means zero.",
+      "inputs": [[0], [0, 1, 2]]
+    },
+    "finished": {
+      "rule": "All jobs must be done and the elapsed time must meet or exceed the requested duration.",
+      "inputs": [[399, 400, 401], [400], [0, 1]]
+    }
+  }
+}

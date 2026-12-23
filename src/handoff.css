@@ -1,0 +1,33 @@
+.scores>div:nth-child(2) strong{color:var(--ink)}
+.scores>div:nth-child(4) strong{color:var(--teal)}
+.heading{font:normal 26px/1.22 Georgia,serif;letter-spacing:-.7px;margin:22px 0 14px}
+.matrix{overflow:auto}
+.matrix:not(.expanded) tr.stable{display:none}
+table{border-collapse:collapse;width:100%;text-align:center;font-size:14px}
+th,td{padding:12px 4px;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:600;font-size:13px}
+th:first-child{text-align:left}
+th small{display:block;font-size:12px;font-weight:400}
+td span{display:inline-block;min-width:66px;border-radius:4px;padding:4px;font:600 14px monospace}
+.ok{color:#145a51;background:#e2eee4}
+.bad,.violation .badge,.unknown .badge{color:#953014;background:#f9e0cf}
+.unknown td span{color:var(--ink);background:#eee9db}
+.toggle{color:var(--teal);margin:14px 0;padding:6px 10px}
+article{border-top:1px solid var(--line);padding:16px 0}
+article div{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+article code{font-weight:600}
+article pre{margin-bottom:0}
+.recovery{margin:14px 0;color:var(--teal)}
+#patch pre{font-size:13px}
+aside .muted{margin-top:12px}
+@media(max-width:670px){
+  td span{min-width:44px;font-size:12px}
+  td,th{font-size:12px;padding:9px 2px}
+  th small{font-size:10px}
+  thead th{font-size:11px}
+  tbody th{max-width:116px;overflow-wrap:anywhere}
+}
+@media print{
+  .toggle,nav{display:none}
+  article{break-inside:avoid}
+}

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Daybreak · recovery · Morning report</title><style>:root{--ink:#152e36;--paper:#faf7ef;--line:#d8d8c9;--muted:#52676c;--teal:#08746b;--rust:#b63d19}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1140px,91%);margin:auto}
+header,nav,.brand,.button,summary,.witness{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:2px solid var(--ink);padding:21px 0}
+.brand{gap:10px;font:bold 29px/1 Georgia,serif;letter-spacing:-1.3px}
+.logo{width:35px;height:21px;background:linear-gradient(#fa632d 62%,transparent 62% 71%,#fa632d 71% 86%,transparent 86%);border-radius:22px 22px 0 0;border-bottom:3px solid}
+.mono,.kicker,dt,dd,.scores span,time,code,pre{font-family:ui-monospace,'Liberation Mono',monospace}
+.mono,.kicker,.scores span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.25px}
+button,.button{font:600 14px system-ui;color:inherit;cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;padding:10px 16px}
+button:hover,summary:hover{color:var(--rust)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:3%;padding-top:34px}
+.hero>div{padding-bottom:32px}
+.hero svg{display:block;width:100%}
+.kicker{color:var(--rust)}
+h1,h3{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(40px,5.2vw,69px);letter-spacing:-.046em;line-height:1.06;margin:14px 0}
+p{margin:0;overflow-wrap:anywhere}
+.hero p{max-width:510px;color:var(--muted);font-size:17px}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink);padding:20px 0}
+.scores>div{padding:0 10%;display:grid;gap:5px;border-left:1px solid var(--line);align-items:center}
+.scores>div:first-child{padding-left:0;border:none}
+.scores strong{font-size:36px;line-height:1.2;letter-spacing:-1px;font-weight:600;font-variant-numeric:tabular-nums}
+.scores>div:nth-child(2) strong{color:var(--teal)}
+small,.muted,.scores span,dt,footer,time{color:var(--muted)}
+small{font-size:13px;letter-spacing:0;font-weight:500}
+.track{display:flex;gap:2px;height:12px}
+.track i{flex:1;background:#e5e2d6;border-radius:1px}
+.track i.filled{background:var(--teal)}
+.scores>div:first-child .filled{background:var(--ink)}
+.columns{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(275px,1fr);gap:5%;margin:36px 0;align-items:start}
+aside{padding:24px;border:1px solid var(--line);border-radius:12px;background:#f1eee2;min-width:0}
+aside p,.muted{font-size:14px}
+h3{font-size:28px;margin:0 0 9px;letter-spacing:-.7px;line-height:1.1}
+.button{background:var(--ink);color:white;text-decoration:none;justify-content:space-between;margin:18px 0 12px}
+.button span{font-size:19px}
+.button:hover{background:var(--teal)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:12px;margin:20px 0 0;border-top:1px solid var(--line);padding-top:20px}
+dd{margin:0;overflow-wrap:anywhere;text-align:right;font-weight:bold}
+nav{gap:27px;border-bottom:1px solid var(--line)}
+nav button{padding:7px 0 15px;border:none;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-size:16px}
+nav button[aria-pressed=true]{border-color:#fa632d;color:var(--ink)}
+nav small{font-size:12px;background:#ebe8dd;padding:2px 6px;border-radius:8px;margin-left:4px}
+summary{cursor:pointer;list-style:none;gap:12px;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:20px monospace}
+details[open]>summary:after{content:'−'}
+.finding{border-bottom:1px solid var(--line)}
+.finding summary{padding:18px 0}
+.finding strong{overflow-wrap:anywhere}
+.finding .mono{color:var(--muted)}
+.badge{margin-left:auto;padding:4px 9px;font-size:12px;background:#e3eee4;color:#185e4d;font-weight:600;border-radius:5px;white-space:nowrap}
+.open .badge{color:var(--rust);background:#fae5d6}
+.caught .badge{background:#e9e7df;color:var(--muted)}
+main:not(.all) .caught,.all #empty{display:none}
+section{margin:0 0 20px 41px}
+pre{font-size:14px;background:var(--ink);color:white;padding:15px 18px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+del,ins{text-decoration:none}
+del{color:#ffbaa2}
+ins{color:#a7efc4}
+.witness{flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:10px}
+.witness code{margin-right:auto;font-weight:bold}
+.witness span:last-child b{color:var(--rust)}
+.preview summary{justify-content:space-between;font-size:14px}
+.preview pre{font-size:12px;padding:10px}
+ol{padding:0;font-size:14px}
+li{list-style:none;display:grid;grid-template-columns:76px 72px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:16px 0 36px;font-size:12px}
+@media(max-width:890px){
+  .scores{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .scores>div:nth-child(3){padding-left:0;border:none}
+  .columns{grid-template-columns:1fr;gap:24px}
+  .hero{grid-template-columns:1fr .8fr}
+}
+@media(max-width:670px){
+  header .mono,.finding summary small{display:none}
+  .hero{display:block;padding-top:24px}
+  .hero>div{padding-bottom:12px}
+  .hero svg{width:85%;margin:auto}
+  .scores span,.kicker{font-size:10px;letter-spacing:.6px}
+  .scores strong{font-size:28px}
+  .scores>div{padding-right:2%}
+  .columns{margin-top:20px}
+  section{margin-left:0}
+  summary,nav{gap:8px}
+  nav{justify-content:space-between}
+  nav button{font-size:14px}
+  .badge{font-size:11px;padding:4px}
+  .finding summary{font-size:14px}
+  li{grid-template-columns:70px 50px 1fr;font-size:12px}
+}
+@media print{
+  body{print-color-adjust:exact}
+  main{width:100%}
+  header button,.button,.preview{display:none}
+  aside,.finding{break-inside:avoid}
+}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="logo"></span>Daybreak</div><div class="mono">Morning report &nbsp; / &nbsp; 2026-12-23</div>
+<button onclick="window.print()">Print / PDF</button></header>
+<div class="hero"><div><div class="kicker">Local mode · No AI &nbsp; / &nbsp; shift.mjs</div>
+<h1>4 blind spots found.</h1><p>The existing suite caught 8 of 12 changes. Proposed tests caught 4 more in replay.</p></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 206" aria-hidden="true">
+  <defs>
+    <clipPath id="disc"><circle cx="250" cy="102" r="79"/></clipPath>
+    <pattern id="water" width="120" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 2h41m6 0h20m20 0h33M14 7h75m6 0h9" stroke="#f9e8c9" stroke-width="1.6"/>
+    </pattern>
+    <path id="pine" d="M0 0l-5 17 3-2-6 14 4-1-7 16 9-3v9h4v-9l9 3-7-16 4 1-6-14 3 2z"/>
+  </defs>
+  <g clip-path="url(#disc)" fill="#fa632d">
+    <path d="M160 0h180v78H160zM160 80h180v10H160zM160 93h180v9H160zM160 106h180v8H160zM160 119h180v6H160zM160 131h180v5H160z"/>
+  </g>
+  <path fill="#e9b47a" d="M0 146L91 98l54 23 36-15 62 30 78-47 33 11 59-23 37 26v99H0z"/>
+  <path fill="#638883" d="M0 124l66-33 20 8 22-6 101 47 44 4 60-21 30-10 41 6 66-43v130H0z"/>
+  <path fill="#204c51" d="M0 108l72 12 30 16 87 14h90l77-18 36-19 58-9v102H0z"/>
+  <g fill="#ff9756"><path id="lake" d="M75 153h340l-84 15 63 9-174 29H90l104-25-130-15 81-6z"/>
+  </g><use href="#lake" fill="url(#water)" style="fill:url(#water)"/>
+  <g fill="#152e36">
+    <path d="M0 126l33 3 51 24 31 16 52 13 45 24H0zM450 123l-30 15-32 26-72 18-52 24h186z"/>
+    <use href="#pine" transform="translate(6 48) scale(2.3)"/><use href="#pine" transform="translate(36 72) scale(1.8)"/>
+    <use href="#pine" transform="translate(58 110)"/><use href="#pine" transform="translate(79 98) scale(1.5)"/>
+    <use href="#pine" transform="translate(104 139) scale(.8)"/><use href="#pine" transform="translate(121 147) scale(.65)"/>
+    <use href="#pine" transform="translate(359 154) scale(.55)"/><use href="#pine" transform="translate(380 136) scale(.8)"/>
+    <use href="#pine" transform="translate(398 112)"/><use href="#pine" transform="translate(418 81) scale(1.55)"/>
+    <use href="#pine" transform="translate(446 34) scale(2.4)"/>
+  </g>
+  <path fill="none" stroke="#152e36" stroke-linecap="round" stroke-width="2.4" d="M89 54q7-2 13 4 4-8 12-9m5-15q9-1 15 7 6-10 14-11m-9 36q6-2 10 3 2-6 9-7"/>
+</svg>
+</div>
+<div class="scores">
+<div><span>Original suite</span><strong>67%</strong><div class="track" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+<div><span>With proposed tests</span><strong>100%</strong><div class="track" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div>
+<div><span>Faults tested</span><strong>12 <small>/ 12</small></strong><small>0 unresolved</small></div>
+<div><span>Elapsed time</span><strong>1.3s</strong><small>1 restarts</small></div>
+</div>
+<div class="columns">
+<div class="explore">
+<nav aria-label="Report views">
+<button data-view="gaps" aria-pressed="true">Gaps <small>4</small></button>
+<button data-view="all" aria-pressed="false">All trials <small>12</small></button>
+<button data-view="log" aria-pressed="false">Run log</button></nav>
+<div id="list"><details class="finding improved" open>
+    <summary><span class="mono">M01</span><strong>due</strong>
+      <small>L3</small><span class="badge">Test verified</span></summary>
+    <section><p>A job is due at or after the scheduled time, including the exact millisecond.</p>
+    <pre><del>− now &gt;= scheduled</del>
+<ins>+ now &gt; scheduled</ins></pre><div class="witness"><code>due(20, 20)</code>
+    <span>Original <b>true</b></span><span>Changed <b>false</b></span></div>
+    <p class="muted">Observed behavior. Confirm the expected result against the rule.</p></section>
+  </details><details class="finding improved" >
+    <summary><span class="mono">M02</span><strong>withinBudget</strong>
+      <small>L7</small><span class="badge">Test verified</span></summary>
+    <section><p>Allow a paid call only while the number used is strictly below the limit.</p>
+    <pre><del>− used &lt; limit</del>
+<ins>+ used &lt;= limit</ins></pre><div class="witness"><code>withinBudget(4, 4)</code>
+    <span>Original <b>false</b></span><span>Changed <b>true</b></span></div>
+    <p class="muted">Observed behavior. Confirm the expected result against the rule.</p></section>
+  </details><details class="finding improved" >
+    <summary><span class="mono">M07</span><strong>mayRetry</strong>
+      <small>L11</small><span class="badge">Test verified</span></summary>
+    <section><p>Retry HTTP 429 or a code from 500 through 599 inclusive. All other integer codes are permanent failures.</p>
+    <pre><del>− status &lt; 600</del>
+<ins>+ status &lt;= 600</ins></pre><div class="witness"><code>mayRetry(600)</code>
+    <span>Original <b>false</b></span><span>Changed <b>true</b></span></div>
+    <p class="muted">Observed behavior. Confirm the expected result against the rule.</p></section>
+  </details><details class="finding improved" >
+    <summary><span class="mono">M11</span><strong>finished</strong>
+      <small>L23</small><span class="badge">Test verified</span></summary>
+    <section><p>All jobs must be done and the elapsed time must meet or exceed the requested duration.</p>
+    <pre><del>− elapsed &gt;= duration</del>
+<ins>+ elapsed &gt; duration</ins></pre><div class="witness"><code>finished(400, 400, 0)</code>
+    <span>Original <b>true</b></span><span>Changed <b>false</b></span></div>
+    <p class="muted">Observed behavior. Confirm the expected result against the rule.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M03</span><strong>mayRetry</strong>
+      <small>L11</small><span class="badge">Already caught</span></summary>
+    <section><p>Retry HTTP 429 or a code from 500 through 599 inclusive. All other integer codes are permanent failures.</p>
+    <pre><del>− status === 429 || (status &gt;= 500 &amp;&amp; status &lt; 600)</del>
+<ins>+ status === 429 &amp;&amp; (status &gt;= 500 &amp;&amp; status &lt; 600)</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M04</span><strong>mayRetry</strong>
+      <small>L11</small><span class="badge">Already caught</span></summary>
+    <section><p>Retry HTTP 429 or a code from 500 through 599 inclusive. All other integer codes are permanent failures.</p>
+    <pre><del>− status === 429</del>
+<ins>+ status !== 429</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M05</span><strong>mayRetry</strong>
+      <small>L11</small><span class="badge">Already caught</span></summary>
+    <section><p>Retry HTTP 429 or a code from 500 through 599 inclusive. All other integer codes are permanent failures.</p>
+    <pre><del>− status &gt;= 500 &amp;&amp; status &lt; 600</del>
+<ins>+ status &gt;= 500 || status &lt; 600</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M06</span><strong>mayRetry</strong>
+      <small>L11</small><span class="badge">Already caught</span></summary>
+    <section><p>Retry HTTP 429 or a code from 500 through 599 inclusive. All other integer codes are permanent failures.</p>
+    <pre><del>− status &gt;= 500</del>
+<ins>+ status &gt; 500</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M08</span><strong>delayFor</strong>
+      <small>L15</small><span class="badge">Already caught</span></summary>
+    <section><p>Double a one-second delay on each attempt starting at zero. Cap it at sixty seconds.</p>
+    <pre><del>− attempt &gt;= 6</del>
+<ins>+ attempt &gt; 6</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M09</span><strong>score</strong>
+      <small>L19</small><span class="badge">Already caught</span></summary>
+    <section><p>Return the rounded percentage of detected faults. No trials means zero.</p>
+    <pre><del>− total &gt; 0</del>
+<ins>+ total &gt;= 0</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M10</span><strong>finished</strong>
+      <small>L23</small><span class="badge">Already caught</span></summary>
+    <section><p>All jobs must be done and the elapsed time must meet or exceed the requested duration.</p>
+    <pre><del>− elapsed &gt;= duration &amp;&amp; pending === 0</del>
+<ins>+ elapsed &gt;= duration || pending === 0</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details><details class="finding caught" >
+    <summary><span class="mono">M12</span><strong>finished</strong>
+      <small>L23</small><span class="badge">Already caught</span></summary>
+    <section><p>All jobs must be done and the elapsed time must meet or exceed the requested duration.</p>
+    <pre><del>− pending === 0</del>
+<ins>+ pending !== 0</ins></pre>
+    <p class="muted">The existing suite failed an assertion on this change.</p></section>
+  </details>
+</div>
+<ol id="log" hidden><li><time>13:39:41</time><code>—</code>
+    <div><b>start</b> </div></li><li><time>13:39:41</time><code>original</code>
+    <div><b>baseline</b> pass</div></li><li><time>13:39:41</time><code>M01</code>
+    <div><b>begin</b> due</div></li><li><time>13:39:41</time><code>M01</code>
+    <div><b>trial</b> pass</div></li><li><time>13:39:41</time><code>M01</code>
+    <div><b>search</b> </div></li><li><time>13:39:41</time><code>M01</code>
+    <div><b>replay</b> verified</div></li><li><time>13:39:41</time><code>M01</code>
+    <div><b>result</b> Observed behavior. Confirm the expected result against the rule.</div></li><li><time>13:39:41</time><code>M02</code>
+    <div><b>begin</b> withinBudget</div></li><li><time>13:39:41</time><code>M02</code>
+    <div><b>trial</b> pass</div></li><li><time>13:39:41</time><code>M02</code>
+    <div><b>search</b> </div></li><li><time>13:39:41</time><code>M02</code>
+    <div><b>replay</b> verified</div></li><li><time>13:39:41</time><code>M02</code>
+    <div><b>result</b> Observed behavior. Confirm the expected result against the rule.</div></li><li><time>13:39:41</time><code>M03</code>
+    <div><b>begin</b> mayRetry</div></li><li><time>13:39:41</time><code>M03</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:41</time><code>M03</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:41</time><code>M04</code>
+    <div><b>begin</b> mayRetry</div></li><li><time>13:39:41</time><code>—</code>
+    <div><b>resume</b> 3/12 trials already saved</div></li><li><time>13:39:41</time><code>M04</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:41</time><code>M04</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:41</time><code>M05</code>
+    <div><b>begin</b> mayRetry</div></li><li><time>13:39:41</time><code>M05</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:41</time><code>M05</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:41</time><code>M06</code>
+    <div><b>begin</b> mayRetry</div></li><li><time>13:39:41</time><code>M06</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:41</time><code>M06</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:41</time><code>M07</code>
+    <div><b>begin</b> mayRetry</div></li><li><time>13:39:41</time><code>M07</code>
+    <div><b>trial</b> pass</div></li><li><time>13:39:41</time><code>M07</code>
+    <div><b>search</b> </div></li><li><time>13:39:42</time><code>M07</code>
+    <div><b>replay</b> verified</div></li><li><time>13:39:42</time><code>M07</code>
+    <div><b>result</b> Observed behavior. Confirm the expected result against the rule.</div></li><li><time>13:39:42</time><code>M08</code>
+    <div><b>begin</b> delayFor</div></li><li><time>13:39:42</time><code>M08</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:42</time><code>M08</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:42</time><code>M09</code>
+    <div><b>begin</b> score</div></li><li><time>13:39:42</time><code>M09</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:42</time><code>M09</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:42</time><code>M10</code>
+    <div><b>begin</b> finished</div></li><li><time>13:39:42</time><code>M10</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:42</time><code>M10</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:42</time><code>M11</code>
+    <div><b>begin</b> finished</div></li><li><time>13:39:42</time><code>M11</code>
+    <div><b>trial</b> pass</div></li><li><time>13:39:42</time><code>M11</code>
+    <div><b>search</b> </div></li><li><time>13:39:42</time><code>M11</code>
+    <div><b>replay</b> verified</div></li><li><time>13:39:42</time><code>M11</code>
+    <div><b>result</b> Observed behavior. Confirm the expected result against the rule.</div></li><li><time>13:39:42</time><code>M12</code>
+    <div><b>begin</b> finished</div></li><li><time>13:39:42</time><code>M12</code>
+    <div><b>trial</b> caught</div></li><li><time>13:39:42</time><code>M12</code>
+    <div><b>result</b> caught</div></li><li><time>13:39:42</time><code>all</code>
+    <div><b>combined</b> pass</div></li><li><time>13:39:42</time><code>—</code>
+    <div><b>complete</b> Main gate OFFLINE</div></li></ol></div>
+<aside><h3>Review the tests</h3><p>Check each expected value against its rule. The source files are untouched.</p>
+    <a class="button" download="tests.patch" href="data:text/plain;charset=utf-8,diff%20--git%20a%2Fdaybreak.test.mjs%20b%2Fdaybreak.test.mjs%0Anew%20file%20mode%20100644%0A---%20%2Fdev%2Fnull%0A%2B%2B%2B%20b%2Fdaybreak.test.mjs%0A%40%40%20-0%2C0%20%2B1%2C19%20%40%40%0A%2Bimport%20%7B%20test%20%7D%20from%20'node%3Atest'%3B%0A%2Bimport%20assert%20from%20'node%3Aassert%2Fstrict'%3B%0A%2Bimport%20*%20as%20subject%20from%20'.%2Fshift.mjs'%3B%0A%2B%0A%2Btest('due(20%2C%2020)%20returns%20true'%2C%20()%20%3D%3E%20%7B%0A%2B%20%20assert.equal(subject.due(20%2C%2020)%2C%20true)%3B%0A%2B%7D)%3B%0A%2B%0A%2Btest('withinBudget(4%2C%204)%20returns%20false'%2C%20()%20%3D%3E%20%7B%0A%2B%20%20assert.equal(subject.withinBudget(4%2C%204)%2C%20false)%3B%0A%2B%7D)%3B%0A%2B%0A%2Btest('mayRetry(600)%20returns%20false'%2C%20()%20%3D%3E%20%7B%0A%2B%20%20assert.equal(subject.mayRetry(600)%2C%20false)%3B%0A%2B%7D)%3B%0A%2B%0A%2Btest('finished(400%2C%20400%2C%200)%20returns%20true'%2C%20()%20%3D%3E%20%7B%0A%2B%20%20assert.equal(subject.finished(400%2C%20400%2C%200)%2C%20true)%3B%0A%2B%7D)%3B%0A">Download patch <span>↓</span></a>
+    <details class="preview"><summary>Inspect patch</summary><pre>diff --git a/daybreak.test.mjs b/daybreak.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/daybreak.test.mjs
+@@ -0,0 +1,19 @@
++import { test } from &#39;node:test&#39;;
++import assert from &#39;node:assert/strict&#39;;
++import * as subject from &#39;./shift.mjs&#39;;
++
++test(&#39;due(20, 20) returns true&#39;, () =&gt; {
++  assert.equal(subject.due(20, 20), true);
++});
++
++test(&#39;withinBudget(4, 4) returns false&#39;, () =&gt; {
++  assert.equal(subject.withinBudget(4, 4), false);
++});
++
++test(&#39;mayRetry(600) returns false&#39;, () =&gt; {
++  assert.equal(subject.mayRetry(600), false);
++});
++
++test(&#39;finished(400, 400, 0) returns true&#39;, () =&gt; {
++  assert.equal(subject.finished(400, 400, 0), true);
++});
+</pre></details>
+<dl><dt>Run</dt><dd>recovery</dd><dt>SonarQube · main</dt><dd>Not checked</dd>
+<dt>Started · UTC</dt><dd>13:39:41</dd>
+<dt>Last event · UTC</dt><dd>13:39:42</dd>
+<dt>Snapshot</dt><dd>8910464903</dd></dl></aside></div>
+<footer>Daybreak &nbsp; / &nbsp; Mutation detection measures the share of tested changes caught. It does not measure line coverage or prove correctness.</footer>
+</main>
+<script>
+const views = document.querySelectorAll('[data-view]');
+for (const button of views) button.addEventListener('click', () => {
+  const view = button.dataset.view;
+  for (const tab of views) tab.setAttribute('aria-pressed', String(tab === button));
+  document.querySelector('#list').hidden = view === 'log';
+  document.querySelector('#log').hidden = view !== 'log';
+  document.querySelector('main').classList.toggle('all', view === 'all');
+});
+</script></body></html>

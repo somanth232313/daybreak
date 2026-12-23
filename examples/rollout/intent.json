@@ -1,0 +1,9 @@
+{
+  "title": "Retry request timeouts without exceeding the call budget",
+  "preserve": ["due", "withinBudget", "mayRetry", "delayFor", "score", "finished"],
+  "checks": [
+    {"name":"mayRetry","args":[408],"expected":true,"reason":"The new release should retry HTTP 408 request timeouts."},
+    {"name":"withinBudget","args":[4,4],"expected":false,"reason":"Four calls have used the entire four-call budget. A fifth would exceed it."},
+    {"name":"mayRetry","args":[600],"expected":false,"reason":"Only HTTP 408, 429 and 500 through 599 should be retried. Code 600 is outside that range."}
+  ]
+}

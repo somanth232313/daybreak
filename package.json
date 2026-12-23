@@ -1,0 +1,26 @@
+{
+  "name": "daybreak-mutation-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "demo": "npm run review -- --run rollout",
+    "test": "node --test --test-isolation=none test/*.test.mjs policy/*.test.mjs",
+    "check": "node --test --test-isolation=none --experimental-test-coverage --test-coverage-include=\"src/*.mjs\" test/*.test.mjs policy/*.test.mjs",
+    "live": "node src/cli.mjs --live --run night --hours 6 --base main --head HEAD",
+    "crash": "bash scripts/crash.sh",
+    "audit": "node scripts/audit.mjs",
+    "coverage": "mkdir -p coverage && node --test --test-isolation=none --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.mjs policy/*.test.mjs",
+    "review": "node src/cli.mjs --intent examples/rollout/intent.json --candidate examples/rollout/shift.mjs",
+    "mutations": "node src/cli.mjs --run demo",
+    "proof": "bash scripts/proof.sh"
+  },
+  "dependencies": {
+    "acorn": "8.19.0"
+  }
+}

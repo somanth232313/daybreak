@@ -1,0 +1,49 @@
+{"seq":1,"at":"2026-12-23T13:39:41.130Z","event":"start","identity":"89104649032b9d63bd20170eddd47b12e5acea5e141f29a6cf0d81f1d18f29aa","live":false,"duration":0,"limit":16,"name":"recovery","total":12,"file":"shift.mjs"}
+{"seq":2,"at":"2026-12-23T13:39:41.180Z","event":"baseline","job":"original","outcome":"pass","passed":3}
+{"seq":3,"at":"2026-12-23T13:39:41.183Z","event":"begin","job":"M01","note":"due"}
+{"seq":4,"at":"2026-12-23T13:39:41.231Z","event":"trial","job":"M01","outcome":"pass","passed":3}
+{"seq":5,"at":"2026-12-23T13:39:41.258Z","event":"search","job":"M01","choices":[{"args":[20,20],"expected":true,"actual":false}]}
+{"seq":6,"at":"2026-12-23T13:39:41.353Z","event":"replay","job":"M01","outcome":"verified"}
+{"seq":7,"at":"2026-12-23T13:39:41.356Z","event":"result","job":"M01","name":"due","line":3,"before":"now >= scheduled","after":"now > scheduled","outcome":"improved","choice":{"args":[20,20],"expected":true,"actual":false},"note":"Observed behavior. Confirm the expected result against the rule."}
+{"seq":8,"at":"2026-12-23T13:39:41.359Z","event":"begin","job":"M02","note":"withinBudget"}
+{"seq":9,"at":"2026-12-23T13:39:41.407Z","event":"trial","job":"M02","outcome":"pass","passed":3}
+{"seq":10,"at":"2026-12-23T13:39:41.434Z","event":"search","job":"M02","choices":[{"args":[4,4],"expected":false,"actual":true}]}
+{"seq":11,"at":"2026-12-23T13:39:41.536Z","event":"replay","job":"M02","outcome":"verified"}
+{"seq":12,"at":"2026-12-23T13:39:41.541Z","event":"result","job":"M02","name":"withinBudget","line":7,"before":"used < limit","after":"used <= limit","outcome":"improved","choice":{"args":[4,4],"expected":false,"actual":true},"note":"Observed behavior. Confirm the expected result against the rule."}
+{"seq":13,"at":"2026-12-23T13:39:41.543Z","event":"begin","job":"M03","note":"mayRetry"}
+{"seq":14,"at":"2026-12-23T13:39:41.591Z","event":"trial","job":"M03","outcome":"caught","passed":2,"failed":1}
+{"seq":15,"at":"2026-12-23T13:39:41.593Z","event":"result","job":"M03","name":"mayRetry","line":11,"before":"status === 429 || (status >= 500 && status < 600)","after":"status === 429 && (status >= 500 && status < 600)","outcome":"caught"}
+{"seq":16,"at":"2026-12-23T13:39:41.595Z","event":"begin","job":"M04","note":"mayRetry"}
+{"seq":17,"at":"2026-12-23T13:39:41.657Z","event":"resume","note":"3/12 trials already saved","done":3}
+{"seq":18,"at":"2026-12-23T13:39:41.707Z","event":"trial","job":"M04","outcome":"caught","passed":2,"failed":1}
+{"seq":19,"at":"2026-12-23T13:39:41.710Z","event":"result","job":"M04","name":"mayRetry","line":11,"before":"status === 429","after":"status !== 429","outcome":"caught"}
+{"seq":20,"at":"2026-12-23T13:39:41.712Z","event":"begin","job":"M05","note":"mayRetry"}
+{"seq":21,"at":"2026-12-23T13:39:41.762Z","event":"trial","job":"M05","outcome":"caught","passed":2,"failed":1}
+{"seq":22,"at":"2026-12-23T13:39:41.764Z","event":"result","job":"M05","name":"mayRetry","line":11,"before":"status >= 500 && status < 600","after":"status >= 500 || status < 600","outcome":"caught"}
+{"seq":23,"at":"2026-12-23T13:39:41.767Z","event":"begin","job":"M06","note":"mayRetry"}
+{"seq":24,"at":"2026-12-23T13:39:41.819Z","event":"trial","job":"M06","outcome":"caught","passed":2,"failed":1}
+{"seq":25,"at":"2026-12-23T13:39:41.822Z","event":"result","job":"M06","name":"mayRetry","line":11,"before":"status >= 500","after":"status > 500","outcome":"caught"}
+{"seq":26,"at":"2026-12-23T13:39:41.824Z","event":"begin","job":"M07","note":"mayRetry"}
+{"seq":27,"at":"2026-12-23T13:39:41.876Z","event":"trial","job":"M07","outcome":"pass","passed":3}
+{"seq":28,"at":"2026-12-23T13:39:41.903Z","event":"search","job":"M07","choices":[{"args":[600],"expected":false,"actual":true}]}
+{"seq":29,"at":"2026-12-23T13:39:42.001Z","event":"replay","job":"M07","outcome":"verified"}
+{"seq":30,"at":"2026-12-23T13:39:42.003Z","event":"result","job":"M07","name":"mayRetry","line":11,"before":"status < 600","after":"status <= 600","outcome":"improved","choice":{"args":[600],"expected":false,"actual":true},"note":"Observed behavior. Confirm the expected result against the rule."}
+{"seq":31,"at":"2026-12-23T13:39:42.006Z","event":"begin","job":"M08","note":"delayFor"}
+{"seq":32,"at":"2026-12-23T13:39:42.059Z","event":"trial","job":"M08","outcome":"caught","passed":2,"failed":1}
+{"seq":33,"at":"2026-12-23T13:39:42.061Z","event":"result","job":"M08","name":"delayFor","line":15,"before":"attempt >= 6","after":"attempt > 6","outcome":"caught"}
+{"seq":34,"at":"2026-12-23T13:39:42.064Z","event":"begin","job":"M09","note":"score"}
+{"seq":35,"at":"2026-12-23T13:39:42.116Z","event":"trial","job":"M09","outcome":"caught","passed":2,"failed":1}
+{"seq":36,"at":"2026-12-23T13:39:42.118Z","event":"result","job":"M09","name":"score","line":19,"before":"total > 0","after":"total >= 0","outcome":"caught"}
+{"seq":37,"at":"2026-12-23T13:39:42.121Z","event":"begin","job":"M10","note":"finished"}
+{"seq":38,"at":"2026-12-23T13:39:42.173Z","event":"trial","job":"M10","outcome":"caught","passed":2,"failed":1}
+{"seq":39,"at":"2026-12-23T13:39:42.176Z","event":"result","job":"M10","name":"finished","line":23,"before":"elapsed >= duration && pending === 0","after":"elapsed >= duration || pending === 0","outcome":"caught"}
+{"seq":40,"at":"2026-12-23T13:39:42.178Z","event":"begin","job":"M11","note":"finished"}
+{"seq":41,"at":"2026-12-23T13:39:42.232Z","event":"trial","job":"M11","outcome":"pass","passed":3}
+{"seq":42,"at":"2026-12-23T13:39:42.259Z","event":"search","job":"M11","choices":[{"args":[400,400,0],"expected":true,"actual":false}]}
+{"seq":43,"at":"2026-12-23T13:39:42.363Z","event":"replay","job":"M11","outcome":"verified"}
+{"seq":44,"at":"2026-12-23T13:39:42.365Z","event":"result","job":"M11","name":"finished","line":23,"before":"elapsed >= duration","after":"elapsed > duration","outcome":"improved","choice":{"args":[400,400,0],"expected":true,"actual":false},"note":"Observed behavior. Confirm the expected result against the rule."}
+{"seq":45,"at":"2026-12-23T13:39:42.368Z","event":"begin","job":"M12","note":"finished"}
+{"seq":46,"at":"2026-12-23T13:39:42.418Z","event":"trial","job":"M12","outcome":"caught","passed":2,"failed":1}
+{"seq":47,"at":"2026-12-23T13:39:42.420Z","event":"result","job":"M12","name":"finished","line":23,"before":"pending === 0","after":"pending !== 0","outcome":"caught"}
+{"seq":48,"at":"2026-12-23T13:39:42.470Z","event":"combined","job":"all","outcome":"pass","passed":7}
+{"seq":49,"at":"2026-12-23T13:39:42.473Z","event":"complete","gate":"OFFLINE","note":"Main gate OFFLINE"}

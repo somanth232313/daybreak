@@ -1,0 +1,38 @@
+diff --git a/shift.mjs b/shift.mjs
+index 82c3096..468a479 100644
+--- a/shift.mjs
++++ b/shift.mjs
+@@ -4,11 +4,11 @@ export function due(now, scheduled) {
+ }
+ 
+ export function withinBudget(used, limit) {
+-  return used <= limit;
++  return used < limit;
+ }
+ 
+ export function mayRetry(status) {
+-  return status === 408 || status === 429 || (status >= 500 && status <= 600);
++  return status === 408 || status === 429 || (status >= 500 && status < 600);
+ }
+ 
+ export function delayFor(attempt) {
+diff --git a/daybreak.test.mjs b/daybreak.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/daybreak.test.mjs
+@@ -0,0 +1,15 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import * as subject from './shift.mjs';
++
++test('withinBudget(4, 4) returns false', () => {
++  assert.equal(subject.withinBudget(4, 4), false);
++});
++
++test('mayRetry(600) returns false', () => {
++  assert.equal(subject.mayRetry(600), false);
++});
++
++test('mayRetry(408) returns true', () => {
++  assert.equal(subject.mayRetry(408), true);
++});
